@@ -37,13 +37,14 @@
     .section-heading p { max-width:385px; margin:0 0 4px; color:var(--muted); line-height:1.7; }
     .label { color:var(--green); }
     .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .card { position:relative; min-height:370px; border-radius:17px; overflow:hidden; background:#d6dfd0; isolation:isolate; }
+    .card { position:relative; min-height:390px; border-radius:17px; overflow:hidden; background:#d6dfd0; isolation:isolate; }
     .card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .45s; z-index:-2; }
     .card:hover img { transform:scale(1.045); }
-    .card::after { content:""; position:absolute; inset:35% 0 0; background:linear-gradient(transparent,rgba(17,30,22,.75)); z-index:-1; }
+    .card::after { content:""; position:absolute; inset:25% 0 0; background:linear-gradient(transparent,rgba(17,30,22,.86)); z-index:-1; }
     .card-caption { position:absolute; left:23px; right:23px; bottom:23px; color:white; }
     .card-caption span { font-size:11px; text-transform:uppercase; letter-spacing:.13em; }
-    .card-caption h3 { font-size:25px; margin:7px 0 0; }
+    .card-caption h3 { font-size:25px; margin:7px 0 8px; }
+    .card-caption p { margin:0; max-width:34ch; font-size:14px; line-height:1.55; color:rgba(255,255,255,.92); }
     .intro { background:#e8ecdf; border-radius:22px; padding:42px; display:grid; grid-template-columns:1fr 1.2fr; align-items:center; gap:45px; }
     .intro h2 { font-size:clamp(31px,4vw,43px); margin:12px 0 0; line-height:1.13; }
     .intro p { color:var(--muted); line-height:1.8; margin:0; }
@@ -73,14 +74,15 @@
   </header>
   <main>
     <section class="hero" id="accueil" aria-labelledby="hero-title">
-      <div class="hero-content"><div class="eyebrow">L'art de vivre dehors</div><h1 id="hero-title">Un jardin qui vous ressemble.</h1><p>Des espaces extérieurs pensés pour vos envies : une belle pelouse, une terrasse accueillante, ou le plaisir d'une piscine au jardin.</p><a class="button" href="#realisations">Découvrir les inspirations <span aria-hidden="true">&nbsp;↓</span></a></div>
+      <div class="hero-content"><div class="eyebrow">L'art de vivre dehors</div><h1 id="hero-title">Un jardin qui vous ressemble.</h1><p>Des espaces extérieurs pensés pour vos envies : une belle pelouse, une terrasse accueillante, ou le plaisir d'une piscine au jardin.</p><a class="button" href="#realisations">Découvrir les inspirations <span aria-hidden="true">&nbsp;↘</span></a></div>
     </section>
     <section class="section" id="realisations" aria-labelledby="gallery-title">
       <div class="section-heading"><div><div class="eyebrow label">Idées d'aménagement</div><h2 id="gallery-title">Imaginez votre prochain jardin</h2></div><p>Quelques inspirations pour transformer votre extérieur en un lieu de détente, de partage et de nature.</p></div>
       <div class="gallery">
-        <article class="card"><img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1000&q=85" alt="Piscine extérieure entourée d'un jardin verdoyant" loading="lazy"><div class="card-caption"><span>Fraîcheur & détente</span><h3>Piscine et gazon</h3></div></article>
-        <article class="card"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85" alt="Massifs fleuris et plantes dans un jardin aménagé" loading="lazy"><div class="card-caption"><span>Nature au quotidien</span><h3>Un jardin vivant</h3></div></article>
-        <article class="card"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Espace extérieur moderne ouvert sur un jardin" loading="lazy"><div class="card-caption"><span>Moments à partager</span><h3>Terrasse au vert</h3></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1000&q=85" alt="Piscine extérieure entourée d'un jardin verdoyant" loading="lazy"><div class="card-caption"><span>Fraîcheur &amp; détente</span><h3>Piscine et jardin</h3><p>Associez une piscine à des plantations verdoyantes et à une plage confortable pour créer un coin baignade accueillant.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85" alt="Massifs fleuris et plantes dans un jardin aménagé" loading="lazy"><div class="card-caption"><span>Nature au quotidien</span><h3>Un jardin vivant</h3><p>Des massifs variés, des fleurs de saison et des feuillages contrastés donnent du relief et attirent la biodiversité.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Espace extérieur moderne ouvert sur un jardin" loading="lazy"><div class="card-caption"><span>Moments à partager</span><h3>Terrasse au vert</h3><p>Prolongez la maison avec une terrasse conviviale, bordée de plantes pour profiter du jardin en toute saison.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo- lawn?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Pelouse verte aménagée avec des bordures plantées" loading="lazy"><div class="card-caption"><span>Confort &amp; simplicité</span><h3>Une pelouse soignée</h3><p>Une belle zone engazonnée offre un espace de jeu et de détente. Des bordures plantées structurent l'ensemble et facilitent l'entretien.</p></div></article>
       </div>
     </section>
     <section class="section" id="projet"><div class="intro"><div><div class="eyebrow label">Votre extérieur, autrement</div><h2>Chaque jardin a son potentiel.</h2></div><p>Jardin contemporain, coin de verdure ou espace autour d'une piscine : laissez-vous inspirer par ces idées et imaginez un aménagement à votre image. Les photos présentées sont des exemples d'inspiration.</p></div></section>
