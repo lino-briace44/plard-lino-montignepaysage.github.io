@@ -10,119 +10,81 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --ink: #203328;
-      --muted: #647166;
-      --green: #355b42;
-      --lime: #dce8c8;
-      --paper: #f6f5ef;
-      --white: #fff;
+    :root { color-scheme: light; --ink:#203328; --muted:#647166; --green:#355b42; --lime:#dce8c8; --paper:#f6f5ef; --white:#fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"DM Sans",sans-serif; }
+    a { color:inherit; }
+    .topbar { width:min(1160px,calc(100% - 48px)); margin:auto; min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:700; letter-spacing:-.03em; }
+    .brand-mark { width:35px; height:35px; display:grid; place-items:center; border-radius:50%; background:var(--green); color:white; font-size:19px; }
+    nav { display:flex; align-items:center; gap:30px; font-size:14px; }
+    nav a { text-decoration:none; }
+    nav a:hover { color:var(--green); }
+    .nav-cta { padding:11px 17px; border:1px solid #c9d0c6; border-radius:30px; }
+    .hero { width:min(1160px,calc(100% - 48px)); margin:18px auto 0; min-height:490px; border-radius:24px; overflow:hidden; position:relative; display:flex; align-items:end; background:#355b42 url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85") center 55%/cover no-repeat; }
+    .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(20,38,27,.76),rgba(20,38,27,.36) 56%,rgba(20,38,27,.04)); }
+    .hero-content { position:relative; max-width:670px; padding:58px 64px 65px; color:white; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.17em; font-weight:700; font-size:11px; }
+    h1,h2,h3 { font-family:"Playfair Display",Georgia,serif; }
+    h1 { margin:17px 0 16px; font-size:clamp(42px,6vw,72px); line-height:1.03; letter-spacing:-.035em; }
+    .hero p { max-width:500px; color:rgba(255,255,255,.9); font-size:17px; line-height:1.7; margin:0 0 28px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; border-radius:30px; padding:14px 21px; background:var(--lime); color:var(--ink); text-decoration:none; font-weight:700; font-size:14px; transition:transform .2s,background .2s; }
+    .button:hover { transform:translateY(-2px); background:white; }
+    .section { width:min(1160px,calc(100% - 48px)); margin:92px auto; }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:30px; }
+    .section-heading h2 { font-size:clamp(34px,4vw,49px); line-height:1.1; margin:10px 0 0; letter-spacing:-.025em; }
+    .section-heading p { max-width:385px; margin:0 0 4px; color:var(--muted); line-height:1.7; }
+    .label { color:var(--green); }
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { position:relative; min-height:370px; border-radius:17px; overflow:hidden; background:#d6dfd0; isolation:isolate; }
+    .card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .45s; z-index:-2; }
+    .card:hover img { transform:scale(1.045); }
+    .card::after { content:""; position:absolute; inset:35% 0 0; background:linear-gradient(transparent,rgba(17,30,22,.75)); z-index:-1; }
+    .card-caption { position:absolute; left:23px; right:23px; bottom:23px; color:white; }
+    .card-caption span { font-size:11px; text-transform:uppercase; letter-spacing:.13em; }
+    .card-caption h3 { font-size:25px; margin:7px 0 0; }
+    .intro { background:#e8ecdf; border-radius:22px; padding:42px; display:grid; grid-template-columns:1fr 1.2fr; align-items:center; gap:45px; }
+    .intro h2 { font-size:clamp(31px,4vw,43px); margin:12px 0 0; line-height:1.13; }
+    .intro p { color:var(--muted); line-height:1.8; margin:0; }
+    footer { border-top:1px solid #dfe2d9; padding:25px 24px; color:var(--muted); font-size:13px; }
+    .footer-inner { width:min(1160px,100%); margin:auto; display:flex; justify-content:space-between; gap:20px; }
+    @media (max-width:760px) {
+      .topbar,.hero,.section { width:min(100% - 32px,560px); }
+      .topbar { min-height:72px; }
+      nav { gap:14px; }
+      nav a:first-child { display:none; }
+      .hero { min-height:470px; background-position:58% center; }
+      .hero-content { padding:40px 28px 42px; }
+      .section { margin:68px auto; }
+      .section-heading { display:block; }
+      .section-heading p { margin-top:15px; }
+      .gallery { grid-template-columns:1fr; }
+      .card { min-height:340px; }
+      .intro { grid-template-columns:1fr; gap:17px; padding:30px 25px; }
+      .footer-inner { flex-direction:column; }
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
-    a { color: inherit; }
-    .topbar { width: min(1160px, calc(100% - 48px)); margin: auto; min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 700; letter-spacing: -.03em; }
-    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: white; font-size: 19px; }
-    nav { display: flex; align-items: center; gap: 30px; font-size: 14px; }
-    nav a { text-decoration: none; }
-    nav a:hover { color: var(--green); }
-    .nav-cta { padding: 11px 17px; border: 1px solid #c9d0c6; border-radius: 30px; }
-    .hero { width: min(1160px, calc(100% - 48px)); margin: 18px auto 0; min-height: 490px; border-radius: 24px; overflow: hidden; position: relative; display: flex; align-items: end; background: #355b42 url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85") center 55%/cover no-repeat; }
-    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,38,27,.76), rgba(20,38,27,.36) 56%, rgba(20,38,27,.04)); }
-    .hero-content { position: relative; max-width: 670px; padding: 58px 64px 65px; color: white; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .17em; font-weight: 700; font-size: 11px; }
-    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
-    h1 { margin: 17px 0 16px; font-size: clamp(42px, 6vw, 72px); line-height: 1.03; letter-spacing: -.035em; }
-    .hero p { max-width: 500px; color: rgba(255,255,255,.9); font-size: 17px; line-height: 1.7; margin: 0 0 28px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; border-radius: 30px; padding: 14px 21px; background: var(--lime); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; transition: transform .2s, background .2s; }
-    .button:hover { transform: translateY(-2px); background: white; }
-    .section { width: min(1160px, calc(100% - 48px)); margin: 92px auto; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 30px; }
-    .section-heading h2 { font-size: clamp(34px, 4vw, 49px); line-height: 1.1; margin: 10px 0 0; letter-spacing: -.025em; }
-    .section-heading p { max-width: 385px; margin: 0 0 4px; color: var(--muted); line-height: 1.7; }
-    .label { color: var(--green); }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card { position: relative; min-height: 370px; border-radius: 17px; overflow: hidden; background: #d6dfd0; isolation: isolate; }
-    .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s; z-index: -2; }
-    .card:hover img { transform: scale(1.045); }
-    .card::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(17,30,22,.75)); z-index: -1; }
-    .card-caption { position: absolute; left: 23px; right: 23px; bottom: 23px; color: white; }
-    .card-caption span { font-size: 11px; text-transform: uppercase; letter-spacing: .13em; }
-    .card-caption h3 { font-size: 25px; margin: 7px 0 0; }
-    .intro { background: #e8ecdf; border-radius: 22px; padding: 42px; display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 45px; }
-    .intro h2 { font-size: clamp(31px, 4vw, 43px); margin: 12px 0 0; line-height: 1.13; }
-    .intro p { color: var(--muted); line-height: 1.8; margin: 0; }
-    footer { border-top: 1px solid #dfe2d9; padding: 25px 24px; color: var(--muted); font-size: 13px; }
-    .footer-inner { width: min(1160px, 100%); margin: auto; display: flex; justify-content: space-between; gap: 20px; }
-    @media (max-width: 760px) {
-      .topbar, .hero, .section { width: min(100% - 32px, 560px); }
-      .topbar { min-height: 72px; }
-      nav { gap: 14px; }
-      nav a:first-child { display: none; }
-      .hero { min-height: 470px; background-position: 58% center; }
-      .hero-content { padding: 40px 28px 42px; }
-      .section { margin: 68px auto; }
-      .section-heading { display: block; }
-      .section-heading p { margin-top: 15px; }
-      .gallery { grid-template-columns: 1fr; }
-      .card { min-height: 340px; }
-      .intro { grid-template-columns: 1fr; gap: 17px; padding: 30px 25px; }
-      .footer-inner { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#accueil" aria-label="Lino Montigne Paysage, accueil"><span class="brand-mark" aria-hidden="true">⌁</span><span>Lino Montigne Paysage</span></a>
-    <nav aria-label="Navigation principale">
-      <a href="#realisations">Nos inspirations</a>
-      <a class="nav-cta" href="#projet">Parlons de votre jardin <span aria-hidden="true">↗</span></a>
-    </nav>
+    <nav aria-label="Navigation principale"><a href="#realisations">Nos inspirations</a><a class="nav-cta" href="#projet">Parlons de votre jardin <span aria-hidden="true">↗</span></a></nav>
   </header>
-
   <main>
     <section class="hero" id="accueil" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <div class="eyebrow">L'art de vivre dehors</div>
-        <h1 id="hero-title">Un jardin qui vous ressemble.</h1>
-        <p>Des espaces extérieurs pensés pour vos envies : une belle pelouse, une terrasse accueillante, ou le plaisir d'une piscine au jardin.</p>
-        <a class="button" href="#realisations">Découvrir les inspirations <span aria-hidden="true">&nbsp;↓</span></a>
-      </div>
+      <div class="hero-content"><div class="eyebrow">L'art de vivre dehors</div><h1 id="hero-title">Un jardin qui vous ressemble.</h1><p>Des espaces extérieurs pensés pour vos envies : une belle pelouse, une terrasse accueillante, ou le plaisir d'une piscine au jardin.</p><a class="button" href="#realisations">Découvrir les inspirations <span aria-hidden="true">&nbsp;↓</span></a></div>
     </section>
-
     <section class="section" id="realisations" aria-labelledby="gallery-title">
-      <div class="section-heading">
-        <div><div class="eyebrow label">Idées d'aménagement</div><h2 id="gallery-title">Imaginez votre prochain jardin</h2></div>
-        <p>Quelques inspirations pour transformer votre extérieur en un lieu de détente, de partage et de nature.</p>
-      </div>
+      <div class="section-heading"><div><div class="eyebrow label">Idées d'aménagement</div><h2 id="gallery-title">Imaginez votre prochain jardin</h2></div><p>Quelques inspirations pour transformer votre extérieur en un lieu de détente, de partage et de nature.</p></div>
       <div class="gallery">
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1000&q=85" alt="Piscine extérieure entourée d'un jardin verdoyant" loading="lazy">
-          <div class="card-caption"><span>Fraîcheur & détente</span><h3>Piscine et gazon</h3></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85" alt="Massifs fleuris et plantes dans un jardin aménagé" loading="lazy">
-          <div class="card-caption"><span>Nature au quotidien</span><h3>Un jardin vivant</h3></div>
-        </article>
-        <article class="card">
-          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Espace extérieur moderne ouvert sur un jardin" loading="lazy">
-          <div class="card-caption"><span>Moments à partager</span><h3>Terrasse au vert</h3></div>
-        </article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1000&q=85" alt="Piscine extérieure entourée d'un jardin verdoyant" loading="lazy"><div class="card-caption"><span>Fraîcheur & détente</span><h3>Piscine et gazon</h3></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85" alt="Massifs fleuris et plantes dans un jardin aménagé" loading="lazy"><div class="card-caption"><span>Nature au quotidien</span><h3>Un jardin vivant</h3></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Espace extérieur moderne ouvert sur un jardin" loading="lazy"><div class="card-caption"><span>Moments à partager</span><h3>Terrasse au vert</h3></div></article>
       </div>
     </section>
-
-    <section class="section" id="projet">
-      <div class="intro">
-        <div><div class="eyebrow label">Votre extérieur, autrement</div><h2>Chaque jardin a son potentiel.</h2></div>
-        <p>Jardin contemporain, coin de verdure ou espace autour d'une piscine : laissez-vous inspirer par ces idées et imaginez un aménagement à votre image. Les photos présentées sont des exemples d'inspiration.</p>
-      </div>
-    </section>
+    <section class="section" id="projet"><div class="intro"><div><div class="eyebrow label">Votre extérieur, autrement</div><h2>Chaque jardin a son potentiel.</h2></div><p>Jardin contemporain, coin de verdure ou espace autour d'une piscine : laissez-vous inspirer par ces idées et imaginez un aménagement à votre image. Les photos présentées sont des exemples d'inspiration.</p></div></section>
   </main>
-
   <footer><div class="footer-inner"><span>© <span id="year">2026</span> Lino Montigne Paysage</span><span>Des jardins à vivre, toute l'année.</span></div></footer>
 </body>
 </html>
